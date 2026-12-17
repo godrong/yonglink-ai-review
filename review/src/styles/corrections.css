@@ -1,0 +1,146 @@
+.ocrBox {
+  min-width: 0;
+  font-size: 13px;
+  color: #4c6471;
+  container-type: inline-size;
+}
+.rvDecision:has(.ocrBox) {
+  padding-block: 11px;
+  flex-shrink: 0;
+}
+.rvDecision .ocrBox {
+  padding-bottom: 11px;
+  margin-bottom: 11px;
+  border-bottom: 1px solid var(--edge);
+}
+.ocrHeader,
+.ocrHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ocrHeader {
+  margin-bottom: 7px;
+}
+.ocrHeader b {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ocrHeader > svg,
+.ocrBox strong {
+  color: var(--main);
+}
+.ocrHeader select {
+  font-size: 12px;
+  height: 26px;
+  min-width: 0;
+  max-width: 40%;
+  padding: 1px 20px 1px 7px;
+  border: 0;
+  background-color: #f1f6f7;
+}
+.ocrHeader .link,
+.ocrHint .link,
+.ocrEntry .link {
+  font-size: 12px;
+  min-height: 24px;
+  height: auto;
+  gap: 4px;
+  padding: 0;
+}
+.ocrHeader .link {
+  margin-left: auto;
+}
+.ocrBox > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15px minmax(0, 1.15fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+.ocrBox > form input {
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  height: 35px;
+  padding: 6px 9px;
+}
+.ocrBox > form input:first-child {
+  background: #f7f9fa;
+}
+.ocrBox > form > svg,
+.ocrEntry small {
+  color: #6c808b;
+}
+.ocrBox > form button {
+  font-size: 13px;
+  padding-inline: 10px;
+  min-height: 35px;
+  height: 35px;
+}
+.ocrHint,
+.ocrBox > small,
+.ocrSaved {
+  margin-top: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ocrHint .link {
+  margin-left: auto;
+}
+.ocrBox > small {
+  display: block;
+  color: #a94b25;
+}
+.ocrSaved {
+  max-height: 50px;
+  overflow: auto;
+}
+.ocrSaved button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  border: 0;
+  min-height: 23px;
+  background: #effaf6;
+  padding: 4px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ocrSaved button + button {
+  margin-top: 3px;
+}
+.ocrEntry {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.ocrEntry .link + .link {
+  margin-left: 12px;
+}
+.drDetails .ocrBox {
+  margin: 12px 0 6px;
+}
+@container (max-width: 335px) {
+  .ocrHeader > svg,
+  .ocrHeader .link svg {
+    display: none;
+  }
+  .ocrHeader {
+    gap: 4px;
+  }
+  .ocrBox > form {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1.15fr) auto;
+  }
+  .ocrBox > form input {
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+  .ocrBox > form button {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+}

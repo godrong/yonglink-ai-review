@@ -1,0 +1,375 @@
+.review:has(.rvWork) > main {
+  max-width: 1440px;
+  padding-inline: clamp(16px, 3vw, 44px);
+}
+.review:has(.rvWork) > header {
+  padding-inline: max(clamp(16px, 3vw, 44px), calc((100vw - 1352px) / 2));
+}
+.rvReading {
+  display: contents;
+}
+.rvColumns {
+  grid-template-columns: minmax(218px, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+  gap: 14px;
+}
+.rvFilters {
+  padding-inline: 12px;
+}
+.rvFilters h2 {
+  font-size: 16px;
+  gap: 5px;
+}
+.rvFilters .flex {
+  gap: 3px;
+}
+.rvFilters select {
+  padding-left: 6px;
+  padding-right: 23px;
+}
+.rvLevels {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.rvLevels button {
+  padding-inline: 9px;
+}
+.rvList button[aria-current] {
+  padding: 12px 11px 12px 14px;
+}
+.rvList .rvTags {
+  gap: 6px;
+}
+.rvBar,
+.rvDecision,
+.rvBody {
+  padding-inline: 18px;
+}
+.rvBody {
+  padding-top: 15px;
+}
+.rvText {
+  line-height: 1.65;
+}
+.rvBody h2 {
+  font-size: 18px;
+}
+.rvEvidence > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.rvCompare > div {
+  grid-template-columns: 108px 1fr;
+}
+.rvCompare dt,
+.rvCompare dd {
+  padding: 8px 11px;
+  gap: 5px;
+}
+.rvSection {
+  margin-top: 13px;
+}
+.rvDecision .actions button {
+  padding-inline: 12px;
+}
+.rvDecision .flex {
+  flex-wrap: wrap;
+}
+.rvPreview,
+.rvPreview dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.rvPreviewTitle {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--edge);
+  min-height: 53px;
+}
+.rvPreviewTitle h2 {
+  font-size: 16px;
+}
+.rvPreview button.icon {
+  border: 1px solid var(--edge);
+  background: white;
+  border-radius: 6px;
+}
+.rvPreview button.icon:hover {
+  color: var(--main);
+  border-color: var(--main);
+}
+.rvTools,
+.rvTools > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rvTools {
+  padding: 7px 13px;
+  justify-content: space-between;
+  color: #526977;
+  background: #f8fafb;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.rvTools .link {
+  min-width: 47px;
+}
+.rvTools span {
+  text-align: center;
+  min-width: 42px;
+}
+.rvViewport {
+  flex: 1;
+  min-height: 0;
+  background: #eaf0f3;
+  overflow: auto;
+  padding: 14px;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #bacbd1 transparent;
+}
+.rvSurface {
+  position: relative;
+  margin: auto;
+  box-shadow: 0 2px 7px #233f521e;
+  background: #fff;
+}
+.rvSurface img {
+  width: 100%;
+  display: block;
+}
+.rvSurface .rvMark {
+  position: absolute;
+  display: block;
+  border: 2px solid #e32f2f;
+  min-height: 0;
+  padding: 0;
+  border-radius: 5px;
+  background: #ff3d2510;
+  box-shadow: 0 0 0 1px #ffffffa6;
+  cursor: zoom-in;
+}
+.rvSurface .rvMark:hover {
+  background: #ff3d2521;
+}
+.rvCaption {
+  padding: 11px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--edge);
+}
+.rvPageName,
+.rvExplanation {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #607580;
+  font-size: 12px;
+}
+.rvPageName {
+  justify-content: space-between;
+}
+.rvPageName span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rvPageName small {
+  flex: none;
+}
+.rvExplanation {
+  font-size: 13px;
+  line-height: 1.55;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  color: #506470;
+}
+.rvExplanation svg {
+  margin-top: 2px;
+}
+.rvExplanation.highlighted {
+  color: #ad372e;
+}
+.rvExplanation.highlighted svg {
+  color: #e53432;
+}
+.rvPreview dialog {
+  margin: auto;
+  position: fixed;
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+  width: min(1060px, 96vw);
+  height: 94dvh;
+  color: var(--ink);
+}
+.rvPreview dialog::backdrop {
+  background: #102834a8;
+}
+body:has(.rvPreview dialog[open]) {
+  overflow: hidden;
+}
+.rvExcerptPage {
+  padding: 8%;
+  min-height: 360px;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.rvExcerptPage h3 {
+  margin: 12px 0 20px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 15px;
+  font-size: 1.2em;
+}
+.rvExcerptPage p {
+  margin: 14px 0;
+  font-size: 1em;
+  color: #536570;
+}
+.rvExcerptPage > div {
+  font-weight: 600;
+  margin: 15px 0 6px;
+}
+.rvExcerptPage mark {
+  color: inherit;
+  background: none;
+  white-space: pre-line;
+}
+.rvExcerptPage mark.marked {
+  color: #b72922;
+  background: #fff0ed;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 821px) and (max-width: 1160px) {
+  .rvColumns {
+    grid-template-columns: 213px minmax(0, 1fr) 39%;
+    gap: 10px;
+  }
+  .rvBar,
+  .rvBody,
+  .rvDecision,
+  .rvPreviewTitle,
+  .rvCaption {
+    padding-inline: 12px;
+  }
+  .rvBar .rvTags {
+    font-size: 0;
+    gap: 4px;
+  }
+  .rvBar .rvTags b {
+    font-size: 13px;
+  }
+  .rvBar .rvTags i {
+    display: none;
+  }
+  .rvPreviewTitle > .actions {
+    gap: 5px;
+  }
+  .rvPreviewTitle h2 {
+    font-size: 15px;
+  }
+  .rvDecision .actions,
+  .rvStatus {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .rvDecision .actions button {
+    flex: 1;
+  }
+  .rvCompare > div {
+    grid-template-columns: 92px 1fr;
+  }
+  .rvCompare dt,
+  .rvCompare dd {
+    padding: 7px 6px;
+  }
+  .rvTools {
+    padding-inline: 7px;
+  }
+  .rvTools > div {
+    gap: 3px;
+  }
+  .rvPreviewTitle .link svg {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .review:has(.rvWork) > main {
+    padding-inline: 12px;
+  }
+  .rvWork:not(.rvFocused) .rvReading {
+    display: none;
+  }
+  .rvFocused .rvReading {
+    display: flex;
+    flex-direction: column;
+  }
+  .rvFocused .rvDetail {
+    display: contents;
+  }
+  .rvBar,
+  .rvBody,
+  .rvDecision {
+    background: #fff;
+    padding-inline: 14px;
+  }
+  .rvBar {
+    border-radius: 12px 12px 0 0;
+  }
+  .rvPreview {
+    order: 0;
+    height: clamp(390px, 55dvh, 590px);
+    flex: none;
+    border-radius: 0;
+  }
+  .rvDecision {
+    order: 2;
+    z-index: 2;
+  }
+  .rvBody {
+    order: 1;
+    flex: none;
+    padding-bottom: 16px;
+  }
+  .rvTools button.icon,
+  .rvPreviewTitle button.icon {
+    min-height: 34px;
+    min-width: 32px;
+  }
+  .rvTools {
+    padding-inline: 6px;
+  }
+  .rvTools > div {
+    gap: 3px;
+  }
+  .rvTools .link {
+    min-width: 40px;
+  }
+  .rvPreviewTitle {
+    padding: 9px 11px;
+  }
+  .rvEvidence > span {
+    flex-basis: 60%;
+  }
+  .rvPreviewTitle .actions {
+    gap: 6px;
+  }
+  .rvPreviewTitle .link svg {
+    display: none;
+  }
+  .rvPreview dialog {
+    max-width: 98vw;
+  }
+  .rvCompare > div {
+    grid-template-columns: 97px 1fr;
+  }
+  .rvCompare dt,
+  .rvCompare dd {
+    padding: 8px;
+  }
+}

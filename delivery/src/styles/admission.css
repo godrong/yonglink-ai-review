@@ -1,0 +1,345 @@
+.qaNotice,
+.qaHead,
+.qaPick,
+.qaReview {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.qaNotice,
+.qaHead {
+  margin: 0 0 17px;
+  padding: 15px 19px;
+  background: #edfaf6;
+  border: 1px solid #c3e9dd;
+  color: #086954;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.qaNotice > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.qaNotice > svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+.qaNotice p,
+.qaPick p,
+.qaHead span,
+.qaReview small,
+.qaSample small,
+.qaDetail small {
+  color: #607782;
+  font-size: 13px;
+}
+.qaNotice button {
+  font-size: 13px;
+  color: var(--main);
+}
+.qaNotice .actions {
+  flex-wrap: wrap;
+}
+.qaNotice select {
+  max-width: 100%;
+}
+.qaNotice.warn {
+  background: #fff9ef;
+  border-color: #f3e2bd;
+  color: #94530a;
+}
+.qaPage .title {
+  margin-bottom: 17px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qaPick {
+  padding: 17px 21px;
+  margin-bottom: 15px;
+}
+.qaChoices,
+.qaUpload,
+.qaSample,
+.qaChecks,
+.qaReview,
+.qaReason {
+  display: flex;
+  gap: 10px;
+}
+.qaChoices {
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.qaChoices button {
+  font-size: 14px;
+  flex: 1;
+  white-space: nowrap;
+  padding: 9px 13px;
+}
+.qaChoices button[aria-pressed='true'] {
+  border-color: #079174;
+  background: #ecfaf5;
+  color: #007960;
+}
+.qaChoices small {
+  font-size: 11px;
+  color: var(--main);
+}
+.qaPick > p {
+  margin: 12px 0 0;
+}
+.qaHead {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1fr) auto;
+  gap: 20px;
+}
+.qaHead > div {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.qaHead progress {
+  width: 100%;
+  accent-color: var(--main);
+  height: 9px;
+}
+.qaHead strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.qaPage .spMenu button {
+  padding-inline: 15px;
+  gap: 8px;
+  text-align: left;
+  font-size: 14px;
+  white-space: normal;
+}
+.qaPage .spMenu button b {
+  flex: 1;
+}
+.qaPage .spMenu h2 small {
+  font-weight: 400;
+  color: #69808a;
+}
+.qaPage .spMenu svg {
+  flex: none;
+}
+.qaTag {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #e7f8f1;
+  color: #05795d;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.qaTag.warn {
+  background: #fff3de;
+  color: #995414;
+}
+.qaTag.bad {
+  background: #ffefef;
+  color: #bd443b;
+}
+.qaSample {
+  padding: 16px 20px;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--edge);
+}
+.qaPage .qaSample button {
+  padding: 0;
+  min-height: 28px;
+  border: 0;
+}
+.qaPage .spReturn {
+  margin-bottom: 16px;
+}
+.qaDetail .spFile {
+  margin-top: -8px;
+}
+.qaUpload {
+  border: 1px dashed #9dc9bd;
+  border-radius: 9px;
+  padding: 22px 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #f7fcfa;
+}
+.qaUpload label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  border: 1px solid #bbdfd5;
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main);
+}
+.qaUpload label:first-child {
+  color: white;
+  background: var(--main);
+  border-color: var(--main);
+}
+.qaUpload svg,
+.qaNotice button svg {
+  width: 17px;
+  height: 17px;
+}
+.qaUpload small {
+  width: 100%;
+  text-align: center;
+}
+.qaFields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  min-width: 0;
+}
+.qaFields label,
+.qaCheck {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #45616f;
+}
+.qaFields input:not([type='checkbox']),
+.qaFields select {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  height: 39px;
+  box-sizing: border-box;
+}
+.qaCheck,
+.qaFields .qaCheck {
+  flex-direction: row;
+  align-items: center;
+  align-self: center;
+  cursor: pointer;
+}
+.qaCheck input {
+  accent-color: var(--main);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.qaChecks,
+.qaReview {
+  flex-direction: column;
+  gap: 10px;
+}
+.qaChecks {
+  background: #f5f8f9;
+  padding: 14px 17px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.qaChecks p {
+  line-height: 1.65;
+  margin: 0;
+}
+.qaChecks small {
+  display: block;
+  margin-bottom: 3px;
+}
+.qaReason {
+  color: #94530a;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.qaReason b {
+  flex-shrink: 0;
+}
+.qaReason.bad {
+  color: #b43a32;
+}
+.spInbox > div:first-child button {
+  height: auto;
+  min-height: 68px;
+  line-height: 1.6;
+}
+.qaReview > section {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 12px;
+}
+.qaReview > section > .flex {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.qaReview .spFile {
+  padding: 4px 0;
+  border: 0;
+}
+.qaReview .spFile button.link {
+  font-size: 13px;
+}
+.qaReview p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+.qaReview textarea {
+  min-height: 76px;
+}
+@media (max-width: 920px) {
+  .qaHead {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .qaNotice {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .qaNotice > .actions {
+    width: 100%;
+  }
+  .qaChoices button {
+    min-width: 27%;
+  }
+  .qaPage .spMenu {
+    display: block;
+  }
+  .qaFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qaPage .spMenu button {
+    min-height: 44px;
+  }
+  .qaPage .spMenu button b {
+    font-size: 13px;
+  }
+  .qaPick {
+    padding: 14px;
+  }
+  .qaHead > div {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .qaChoices {
+    gap: 7px;
+  }
+  .qaNotice {
+    padding: 13px;
+  }
+  .qaNotice .actions button,
+  .qaUpload label {
+    padding-inline: 10px;
+  }
+  .qaReview .actions {
+    flex-wrap: wrap;
+  }
+}

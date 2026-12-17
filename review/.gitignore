@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.playwright/
+.DS_Store
+.pnpm-store/
+YongLink-Demo.zip
+YongLink-Demo.html
+.publish/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+server/.data/

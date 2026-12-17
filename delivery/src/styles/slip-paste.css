@@ -1,0 +1,110 @@
+.slipPaste {
+  padding: 0 20px 17px;
+  border-bottom: 1px solid var(--edge);
+}
+.slipPaste > button.secondary {
+  width: 100%;
+  min-height: 44px;
+  gap: 9px;
+}
+.slipPaste kbd {
+  border: 1px solid #b8dfd4;
+  padding: 1px 6px;
+  background: white;
+  font:
+    500 12px/18px system-ui,
+    sans-serif;
+  border-radius: 5px;
+}
+.slipPaste > small {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #627782;
+  margin-top: 8px;
+}
+.slipPaste > .pasteWarning {
+  color: #995510;
+}
+@media (max-width: 820px) {
+  .noteList:has(.slipPaste) {
+    display: contents;
+  }
+  .noteList:has(.slipPaste) > .cardTitle,
+  .noteList:has(.slipPaste) > .scrollList {
+    background: white;
+    border-radius: 10px;
+  }
+  .noteList:has(.slipPaste) > .cardTitle {
+    margin-bottom: calc(-1 * var(--gap));
+    border-radius: 10px 10px 0 0;
+  }
+  .noteList:has(.slipPaste) > .scrollList {
+    border-radius: 0 0 10px 10px;
+  }
+  .slipPaste {
+    order: -2;
+    padding: 0;
+    border: 0;
+  }
+  .slipPaste kbd {
+    display: none;
+  }
+}
+.wholeSlip,
+.factoryNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.wholeSlip b {
+  margin-right: auto;
+}
+.wholeSlip button {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0 11px;
+}
+.factoryNotice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #edf9f5;
+  color: #06765f;
+}
+.factoryNotice span {
+  color: #536c66;
+  font-size: 13px;
+}
+@media (max-width: 820px) {
+  .wholeSlip b {
+    width: 100%;
+  }
+  .wholeSlip button {
+    flex: 1;
+    padding: 0 4px;
+  }
+}
+
+.noteList .item > span:first-child {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.noteList .item small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.noteList .item > .badge {
+  flex-shrink: 0;
+}
+
+.notePage .noteTodo,
+.notePage .noteTodo > span,
+.notePage .returned .cardTitle > :first-child {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

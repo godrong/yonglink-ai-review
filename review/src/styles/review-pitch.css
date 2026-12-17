@@ -1,0 +1,153 @@
+.review .rvPitchButton {
+  color: #007961;
+  background: #edf9f5;
+  border-color: #c4e7df;
+  font-size: 13px;
+  padding: 0 10px;
+  min-height: 32px;
+  margin-left: 6px;
+}
+.review .rvPitchButton:hover,
+.review .rvPitchButton[aria-expanded='true'] {
+  background: var(--main);
+  border-color: var(--main);
+  color: white;
+}
+.rvPitch {
+  --inset: clamp(15px, 1.45vw, 26px);
+  position: fixed;
+  z-index: 24;
+  top: 74px;
+  right: max(clamp(16px, 3vw, 44px), calc((100vw - 1352px) / 2));
+  width: clamp(220px, 25vw, 390px);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #cce1dd;
+  box-shadow:
+    0 8px 32px #16473e24,
+    0 2px 6px #143b3112;
+  font-size: clamp(14px, 1.07vw, 17px);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.58;
+  text-align: left;
+  white-space: normal;
+}
+.rvPitchBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px var(--inset);
+  font-size: 13px;
+  color: #00765f;
+  background: #eaf8f3;
+  font-weight: 600;
+}
+.rvPitch button {
+  height: 28px;
+  width: 28px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  color: #426271;
+}
+.rvPitchBar button {
+  margin-left: auto;
+  margin-right: -5px;
+  background: transparent;
+  border: none;
+  color: #216b5c;
+}
+.rvPitchBar button:hover {
+  background: #d6efe6;
+}
+.rvPitchCopy {
+  padding: var(--inset) var(--inset) 5px;
+}
+.rvPitchCopy h2 {
+  margin: 0;
+  font-size: clamp(16px, 1.39vw, 23px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.rvPitchCopy p {
+  margin: 0.6em 0 0.9em;
+  color: #3a5260;
+  text-wrap: pretty;
+}
+.rvPitchCopy > p:last-of-type {
+  color: #006d59;
+  font-weight: 550;
+}
+.rvPitchCopy details {
+  border-top: 1px solid var(--edge);
+  font-size: max(13px, 0.94em);
+}
+.rvPitchCopy summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.64em 0;
+  color: #284553;
+  cursor: pointer;
+  font-weight: 550;
+  scroll-margin-top: 50px;
+}
+.rvPitchCopy summary::-webkit-details-marker {
+  display: none;
+}
+.rvPitchCopy summary:hover,
+.rvPitchCopy details[open] summary {
+  color: var(--main);
+}
+.rvPitchCopy summary svg {
+  flex-shrink: 0;
+  color: var(--main);
+}
+.rvPitchCopy details[open] svg {
+  transform: rotate(180deg);
+}
+.rvPitchCopy details p {
+  margin: 0 0 0.8em;
+}
+@media (max-width: 1000px) {
+  .review > header .actions .demo {
+    margin-right: 0;
+  }
+  .review .rvPitchButton {
+    padding: 0 7px;
+    margin-left: 2px;
+    gap: 4px;
+  }
+}
+@media (min-width: 821px) and (max-width: 900px) {
+  .review > header .actions {
+    gap: 5px;
+  }
+  .review .rvPitchButton svg {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .review .rvPitchButton {
+    margin-left: 8px;
+    min-height: 30px;
+  }
+  .rvPitch {
+    top: 108px;
+    max-height: calc(100dvh - 124px);
+    width: min(300px, calc(100vw - 32px));
+  }
+}
+@media (max-width: 420px) {
+  .review > header .actions .demo {
+    display: none;
+  }
+}

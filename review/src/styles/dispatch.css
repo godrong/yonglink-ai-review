@@ -1,0 +1,437 @@
+/* Desktop dispatch workspaces */
+@media (max-width: 1300px) {
+  .orderLayout {
+    grid-template-columns: minmax(266px, 26%) minmax(0, 1fr);
+  }
+  .lines {
+    min-width: 710px;
+  }
+  .lines :is(th, td):first-child {
+    padding-left: 10px;
+  }
+  .split .stack :is(th, td) {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1210px) {
+  .orderLayout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .orderLayout > .stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-height: 1020px) {
+  .truck {
+    display: none;
+  }
+}
+@media (max-height: 900px) {
+  .brand {
+    min-height: 74px;
+  }
+  nav .group {
+    margin-top: 15px;
+  }
+  nav button {
+    min-height: 39px;
+    margin-bottom: 4px;
+  }
+  .sideBottom {
+    padding-top: 12px;
+  }
+}
+.dispatch .title p {
+  color: #647882;
+}
+.dispatch .title h1 {
+  letter-spacing: 0.5px;
+}
+.dispatch .title {
+  margin-bottom: 18px;
+}
+.dispatch .cardTitle {
+  min-height: 58px;
+}
+.dispatch .cardTitle h2 {
+  font-size: 16px;
+}
+.dispatch .dFilters,
+.dForm,
+.recipeLine,
+.mealEdit,
+.workDemand,
+.dStats {
+  display: grid;
+  gap: 14px;
+}
+.dFilters {
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+}
+.dFilters button {
+  align-self: center;
+  margin: 20px 6px 0;
+}
+.dForm {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dStats {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 18px 4px;
+  gap: 0;
+  font-size: 13px;
+  color: #647782;
+}
+.dStats > div {
+  padding: 0 24px;
+}
+.dStats > div + div {
+  border-left: 1px solid var(--edge);
+}
+.dStats strong {
+  color: #152f36;
+  font-size: 25px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.dStats > div:nth-child(2) strong,
+.dCode {
+  color: #07866c;
+}
+.dStats > div > div {
+  margin-top: 6px;
+}
+.dispatch .unresolved,
+.dispatch .unresolved:hover {
+  background: #fffbf2;
+}
+.dFooter {
+  padding: 16px 20px;
+  border-top: 1px solid var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.dFooter p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+.dispatch th,
+.dispatch td {
+  padding: 11px 15px;
+}
+.dispatch td small {
+  font-size: 12px;
+}
+.weekTop {
+  padding: 15px 20px;
+}
+.weekTop .actions {
+  font-size: 13px;
+  gap: 14px;
+}
+.weekTop input[type='date'] {
+  width: 146px;
+}
+.weekGrid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+}
+.recipeLine {
+  grid-template-columns: 1.2fr 1fr 0.95fr 1.4fr auto;
+  align-items: end;
+}
+.mealEdit {
+  grid-template-columns: 0.75fr 1.4fr 1fr auto;
+  align-items: end;
+}
+.recipeLine button,
+.mealEdit button {
+  height: 37px;
+}
+.mealDay {
+  display: grid;
+  grid-template-columns: 55px 1fr auto;
+  gap: 10px;
+  padding: 12px 20px;
+  align-items: center;
+  min-height: 67px;
+  border-top: 1px solid #edf1f2;
+}
+.mealDay small {
+  display: block;
+}
+.mealDay:hover {
+  background: #fbfdfc;
+}
+.mealDay > div:first-child {
+  border-right: 1px solid var(--edge);
+}
+.mealDay:nth-last-child(-n + 2) > div:first-child {
+  color: var(--muted);
+}
+.mealGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+.mealGroup > span:first-child {
+  color: #73828c;
+  font-size: 12px;
+}
+.mealGroup + .mealGroup {
+  margin-top: 7px;
+}
+.mealDish {
+  display: inline-block;
+  background: #eff8f5;
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: #29594f;
+}
+.mealDish b {
+  color: var(--main);
+  padding-left: 3px;
+  font-size: 12px;
+}
+.mealDish:nth-child(odd) {
+  background: #f1f6fb;
+  color: #385374;
+}
+.mealDish:nth-child(odd) b {
+  color: #4774b1;
+}
+.needTable {
+  max-height: 423px;
+}
+.needTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.needTable :is(th, td):nth-child(3),
+.needTable :is(th, td):nth-child(4) {
+  text-align: right;
+}
+.dReceipt {
+  border-bottom: 1px solid var(--edge);
+  padding: 0 8px 12px;
+}
+.capacityGrid {
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+}
+.workDemand {
+  grid-template-columns: minmax(120px, 1fr) minmax(100px, 0.42fr) minmax(112px, 0.42fr);
+  align-items: center;
+  background: #f4f8f9;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+.workDemand p {
+  margin-top: 5px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.workDemand h2 {
+  overflow-wrap: anywhere;
+}
+.workDemand .field {
+  gap: 4px;
+}
+.teamTable {
+  table-layout: fixed;
+}
+.dispatch .teamTable :is(th, td) {
+  padding: 9px 6px;
+  text-align: right;
+}
+.teamTable :is(th, td):first-child {
+  text-align: left;
+  width: 23%;
+}
+.teamTable :is(th, td):nth-child(2) {
+  width: 15%;
+}
+.teamTable :is(th, td):nth-child(3) {
+  width: 19%;
+}
+.teamTable :is(th, td):nth-child(4) {
+  width: 15%;
+}
+.teamTable :is(th, td):last-child {
+  width: 36px;
+}
+.teamTable input[type='number'] {
+  text-align: right;
+}
+.outputCard .pad {
+  gap: 18px;
+}
+.workHero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px 0 0;
+  color: #6f848d;
+  font-size: 12px;
+}
+.workHero > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--edge);
+}
+.workHero b {
+  font-size: 25px;
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.workHero > div:last-child b {
+  color: var(--main);
+}
+.outputCard .flex {
+  font-size: 13px;
+}
+.capacityTrack {
+  display: flex;
+  height: 9px;
+  background: #edf1f3;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 9px 0;
+}
+.capacityTrack span {
+  background: #139d81;
+}
+.capacityTrack span:nth-child(2n) {
+  background: #71b3df;
+}
+.capacityTrack span:nth-child(3n) {
+  background: #f4ba5c;
+}
+.stockSamples {
+  table-layout: fixed;
+}
+.stockSamples th:first-child {
+  width: 9%;
+}
+.stockSamples th:nth-child(2) {
+  width: 13%;
+}
+.stockSamples th:nth-child(3) {
+  width: 29%;
+}
+.stockSamples th:nth-child(4) {
+  width: 25%;
+}
+.dispatch .stockSamples td {
+  padding: 9px 13px;
+}
+.stockSamples .actions {
+  gap: 5px;
+}
+.stockSamples button {
+  min-height: 29px;
+  padding: 0 8px;
+  background: #f4f7f9;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: #425967;
+  font-weight: 400;
+  border-radius: 5px;
+}
+.stockSamples button:hover,
+.stockSamples .picked {
+  background: #e2f6ef;
+  border-color: #6fbead;
+  color: #00715c;
+}
+.stockSamples .picked {
+  font-weight: 600;
+}
+.sampleFoot {
+  font-size: 12px;
+  color: #728690;
+  padding: 13px 18px;
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 1440px) {
+  .dispatch th,
+  .dispatch td {
+    padding: 11px;
+  }
+  .mealDay {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .mealDish {
+    padding: 6px;
+  }
+  .workDemand {
+    gap: 10px;
+    padding: 12px;
+  }
+  .dispatch .stockSamples td {
+    padding: 8px;
+  }
+  .stockSamples button {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 1300px) {
+  .weekGrid,
+  .capacityGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .dispatch :is(td, th) {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  .dispatch .teamTable :is(th, td) {
+    padding: 8px 3px;
+  }
+  .dispatch .teamTable input {
+    padding: 6px;
+  }
+  .weekTop .actions {
+    gap: 7px;
+  }
+  .mealGroup {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .workDemand {
+    grid-template-columns: 1fr 1fr;
+  }
+  .workDemand > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .workDemand p {
+    margin-top: 0;
+  }
+  .stockSamples th:nth-child(2) {
+    width: 15%;
+  }
+  .workHero b {
+    font-size: 21px;
+  }
+  .dispatch .title h1 {
+    font-size: 22px;
+  }
+  .dispatch .title button {
+    padding: 0 10px;
+  }
+  .dispatch .title p {
+    font-size: 12px;
+  }
+}

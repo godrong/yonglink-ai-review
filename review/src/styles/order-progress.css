@@ -1,0 +1,163 @@
+.orderProgress {
+  background: white;
+  border: 1px solid #dceae6;
+  border-radius: 11px;
+  padding: 16px 19px;
+  color: #657b86;
+  font-size: 13px;
+  min-width: 0;
+}
+.orderProgress.compact {
+  padding: 11px 13px;
+  margin: 11px 0;
+  background: #f6fbfa;
+  border-radius: 8px;
+}
+.orderTop,
+.orderTop b,
+.orderInfo,
+.orderProgress ol,
+.orderProgress li,
+.orderProgress i,
+.orderStart {
+  display: flex;
+  align-items: center;
+}
+.orderTop,
+.orderInfo,
+.orderStart {
+  justify-content: space-between;
+  gap: 7px 13px;
+  flex-wrap: wrap;
+}
+.orderTop b {
+  gap: 6px;
+  color: #087a67;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.orderTop b svg {
+  flex: none;
+}
+.orderProgress ol {
+  padding: 0;
+  list-style: none;
+  margin: 14px 0 0;
+  gap: 6px;
+}
+.orderProgress li {
+  font-size: 13px;
+  white-space: nowrap;
+  gap: 5px;
+  color: #778791;
+}
+.orderProgress li:not(:last-child) {
+  flex: 1;
+}
+.orderProgress li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  min-width: 4px;
+  background: #dfe8e9;
+}
+.orderProgress li.reached {
+  color: #087a67;
+}
+.orderProgress li.reached:not([aria-current])::after {
+  background: #9ad9cb;
+}
+.orderProgress li[aria-current] {
+  font-weight: 600;
+}
+.orderProgress i {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  justify-content: center;
+  font-style: normal;
+  font-size: 11px;
+  background: #ecf1f4;
+}
+.orderProgress .reached i {
+  background: #0b8b73;
+  color: white;
+}
+.orderInfo {
+  margin-top: 12px;
+  border-top: 1px solid #e5edee;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.orderStart {
+  padding: 12px 14px;
+  background: #f0faf7;
+  border-radius: 8px;
+  color: #367261;
+  font-size: 13px;
+}
+.orderStart span {
+  flex: 1;
+  min-width: 155px;
+}
+.orderId {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #087766;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.orderShots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 1100px) {
+  .orderProgress.compact ol {
+    flex-wrap: wrap;
+  }
+  .orderProgress.compact li {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .orderProgress.compact li:not(:last-child)::after {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .orderProgress,
+  .orderProgress.compact {
+    padding: 10px;
+  }
+  .orderProgress ol {
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .orderProgress li,
+  .orderProgress.compact li {
+    display: grid;
+    justify-items: center;
+    flex: 1;
+    font-size: 11px;
+  }
+  .orderProgress li:not(:last-child)::after {
+    display: none;
+  }
+  .orderProgress .orderTop b {
+    font-size: 13px;
+  }
+  .orderStart button {
+    width: 100%;
+  }
+}
+
+.noteList .item small.orderId {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notePage .returned .reason {
+  max-height: 9.5em;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}

@@ -1,0 +1,125 @@
+.dateEntry {
+  display: block;
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+.dateEntry input.dateInput {
+  width: 100%;
+  padding-inline: 9px 35px;
+  font-variant-numeric: tabular-nums;
+}
+.dateEntry button.openCalendar {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  width: 33px;
+  padding: 0;
+  min-height: 0;
+  height: auto;
+  border: 0;
+  background: transparent;
+  color: #607b85;
+  border-radius: 5px;
+}
+.dateEntry button.openCalendar:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: #e9f7f3;
+  color: var(--main);
+}
+@container (max-width:144px) {
+  .dateEntry input.dateInput {
+    font-size: 13px;
+    padding-inline: 6px 30px;
+  }
+  .dateEntry button.openCalendar {
+    width: 29px;
+  }
+}
+.dateCalendar {
+  background: white;
+  border: 1px solid #dce7e6;
+  box-shadow: 0 10px 35px #163b422b;
+  border-radius: 12px;
+  color: var(--ink);
+  width: min(316px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.dateCalendar::backdrop {
+  background: transparent;
+}
+.dateSheet {
+  padding: 10px;
+}
+.dateCalendar button {
+  min-height: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border-radius: 7px;
+}
+.dateControls {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px 34px;
+  align-items: center;
+  text-align: center;
+  font-size: 15px;
+}
+.dateControls button:last-child {
+  color: #69818c;
+}
+.dateGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.dateGrid span {
+  text-align: center;
+  font-size: 12px;
+  padding: 9px 0;
+  color: #738591;
+}
+.dateGrid .otherMonth {
+  color: #92a3ab;
+}
+.dateGrid button[aria-current='date'],
+.dateTools button:last-child {
+  color: var(--main);
+  font-weight: 650;
+}
+.dateCalendar button:hover {
+  background: #e7f6f1;
+  color: var(--main);
+}
+.dateCalendar button:focus-visible {
+  outline: 2px solid #159883;
+  outline-offset: -2px;
+}
+.dateGrid button[aria-pressed='true'] {
+  color: white;
+  background: var(--main);
+}
+.dateTools {
+  margin-top: 7px;
+  border-top: 1px solid #e7eeed;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.dateTools button {
+  padding-inline: 10px;
+}
+@media (pointer: coarse) {
+  .dateCalendar button {
+    height: 39px;
+  }
+}

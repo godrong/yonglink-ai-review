@@ -1,0 +1,62 @@
+.packOptions,
+.packOptions label,
+.freshHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.packOptions label {
+  gap: 6px;
+  cursor: pointer;
+}
+.packOptions input[type='checkbox'] {
+  appearance: auto;
+  accent-color: #008671;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+}
+.packOptions span,
+.freshHeader b,
+.freshHeader strong {
+  color: #007963;
+}
+.freshBatch {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #b7e4d7;
+  background: #f2fbf8;
+  border-radius: 12px;
+  min-width: 0;
+}
+.freshHeader b {
+  font-size: 16px;
+}
+.freshHeader strong {
+  margin-left: auto;
+}
+.freshBatch .slot {
+  background: white;
+}
+.freshDescription {
+  font-size: 13px;
+  color: #536d70;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.freshDate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.freshDate > .dateEntry,
+.freshDate > input.dateInput {
+  width: 158px;
+  flex: 0 0 158px;
+}

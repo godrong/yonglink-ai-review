@@ -1,0 +1,600 @@
+.notePage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.noteSplit {
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+}
+.notePage .item small {
+  display: block;
+}
+.noteTodo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  justify-content: space-between;
+  min-height: 48px;
+  color: #9a4b08;
+  background: #fff6e9;
+  border-color: #f2d3a6;
+}
+.noteLine {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.noteLine.bad {
+  border-color: #efb9b1;
+  background: #fffafa;
+}
+.lineHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lineHead > b {
+  font-size: 16px;
+}
+.lineHead > span:not(.badge) {
+  color: #51636e;
+}
+.lineHead > button.icon {
+  margin-left: auto;
+}
+.lineIssue {
+  color: #b93a2e;
+  font-weight: 500;
+}
+.lineFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px 12px;
+}
+.proofRow,
+.slipRow {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.proofRow > div:last-child,
+.slipRow > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.proofEdit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.proofEdit .lineFields {
+  width: 100%;
+}
+button.photo {
+  flex: none;
+  width: 190px;
+  min-height: 90px;
+  padding: 0;
+  overflow: hidden;
+  background: #f6f8f8;
+}
+button.photo img {
+  display: block;
+  width: 100%;
+}
+.bigPhoto {
+  width: 100%;
+}
+.noPhoto {
+  flex: none;
+  width: 190px;
+  padding: 24px 10px;
+  text-align: center;
+  border: 1px dashed #cdd6da;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.proofFacts,
+.noteFacts {
+  margin: 6px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.proofFacts > div,
+.noteFacts > div {
+  display: flex;
+  gap: 10px;
+}
+.proofFacts dt,
+.noteFacts dt {
+  flex: none;
+  width: 70px;
+  color: var(--muted);
+}
+.proofFacts dd,
+.noteFacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.proofFacts dd.same,
+.proofFacts dd.differ {
+  padding: 0 7px;
+  border-radius: 4px;
+  font-weight: 600;
+  background: #fff0b8;
+}
+.proofFacts dd.differ {
+  color: #a32b20;
+  background: #fddcd8;
+}
+.issue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.issue > p {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--ink);
+}
+.issue > p .badge {
+  flex: none;
+}
+.issue input {
+  width: 100%;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.compare > div {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+.compare .photo {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.reason {
+  white-space: pre-line;
+  color: inherit;
+}
+.sms {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f1f5f6;
+}
+.sms p {
+  color: var(--ink);
+}
+.inspectActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  box-shadow: 0 -4px 14px #20404012;
+}
+.sheet {
+  overflow-x: auto;
+}
+.sheet td {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet th {
+  white-space: nowrap;
+}
+.reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--main);
+}
+.spin {
+  width: 18px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dropHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 16px;
+  color: var(--muted);
+  border: 1px dashed #cdd6da;
+  border-radius: 9px;
+}
+input.dateInput[aria-invalid='true'] {
+  border-color: #d74c40;
+}
+.dateBad {
+  color: #b93a2e;
+}
+.lineHead > button.link {
+  margin-left: auto;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #fff;
+}
+.slot.bad {
+  border-color: #efb9b1;
+}
+.slot .lineHead > b {
+  font-size: 14px;
+}
+.slot > .proofRow > .proofFacts {
+  margin: 0;
+}
+.materials td small {
+  display: block;
+}
+.materials :is(th, td):not(:first-child) {
+  text-align: center;
+}
+.materials .picked {
+  background: #edf9f5;
+}
+.materials th button {
+  font-weight: 600;
+  color: inherit;
+}
+.kindTabs {
+  flex-wrap: wrap;
+}
+.kindTabs .count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  color: #fff;
+  background: #d74c40;
+}
+.noteInline {
+  display: flex;
+  gap: 8px;
+}
+.noteInline input {
+  flex: 1;
+  min-width: 0;
+}
+.stdDoc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stdDoc > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stdDoc small {
+  display: block;
+  color: var(--muted, #6b7d7d);
+}
+.clause {
+  padding: 8px 12px;
+  border-left: 3px solid #0d8a6f;
+  background: #f2f8f6;
+  font-size: 13px;
+}
+.clause summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.clause p {
+  margin: 8px 0 0;
+  white-space: pre-line;
+}
+.portal > header {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 max(16px, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid var(--edge);
+  background: #fff;
+}
+.portal > header .brand,
+.portal > header .brand:hover {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #17343b;
+  background: none;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.portal > header .brand img {
+  width: 30px;
+  height: 30px;
+}
+.portal > header .brand span {
+  padding-left: 10px;
+  border-left: 1px solid var(--edge);
+  color: #0d8a6f;
+}
+a.guide {
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.portal > main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+/* 供应商在手机上用：只对这两个页面放开最小宽度，收起侧栏 */
+@media (max-width: 820px) {
+  body:has(.notePage) {
+    min-width: 0;
+  }
+  .app:has(.notePage) {
+    display: block;
+  }
+  .app:has(.notePage) > aside,
+  .app:has(.notePage) header .crumb,
+  .app:has(.notePage) header .guide,
+  .app:has(.notePage) header .right > i,
+  .app:has(.notePage) header > i,
+  .app:has(.notePage) header .demo svg,
+  .app:has(.notePage) header > svg,
+  .app:has(.notePage) header > .icon {
+    display: none;
+  }
+  .app:has(.notePage) .workspace {
+    margin-left: 0;
+  }
+  .app:has(.notePage) header {
+    padding: 0 14px;
+  }
+  .app:has(.notePage) main {
+    padding: 14px 12px 28px;
+  }
+  .notePage .actions,
+  .notePage .title,
+  .notePage .cardTitle,
+  .inspectActions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .noteSplit,
+  .compare {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .noteSplit > .stack,
+  .noteSplit > .card:not(.noteList) {
+    order: -1;
+  }
+  .proofRow,
+  .slipRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .notePage .grid2,
+  .lineFields {
+    grid-template-columns: 1fr 1fr;
+  }
+  button.photo,
+  .noPhoto {
+    width: 100%;
+    max-height: 220px;
+  }
+  .notePage button,
+  .notePage .upload,
+  .notePage input,
+  .notePage select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .inspectActions {
+    position: static;
+  }
+}
+.phoneQr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.phoneQr > svg {
+  width: 250px;
+  height: 250px;
+}
+.phoneQr > b {
+  font-size: 16px;
+}
+.phoneQr .linked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #07866c;
+  font-weight: 600;
+}
+.chaseFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #51636e;
+}
+.archiveForm {
+  align-items: end;
+}
+.archiveForm .select {
+  width: 100%;
+}
+.cases {
+  padding-left: 12px;
+  border-left: 3px solid #d9a441;
+}
+.cases summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.cases p {
+  margin-top: 8px;
+}
+.knowForm {
+  display: flex;
+  gap: 8px;
+}
+.knowForm input {
+  flex: 1;
+}
+.spot {
+  align-self: flex-start;
+  width: auto !important;
+  color: #51636e;
+}
+
+.standard,
+.standard li {
+  color: #26383c;
+  font-weight: 400;
+}
+.standard {
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #edf8f4;
+}
+.standard.bad {
+  background: #fdf0ee;
+}
+.standard.ask {
+  background: #fff6e8;
+}
+.standard summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.standard summary::-webkit-details-marker {
+  display: none;
+}
+.standard.good summary,
+.standard li.good svg {
+  color: #07775f;
+}
+.standard.bad summary,
+.standard li.bad {
+  color: #b5342a;
+}
+.standard.ask summary,
+.standard li.ask {
+  color: #8a4b07;
+}
+.standard ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.standard li {
+  display: flex;
+  gap: 7px;
+}
+.standard svg {
+  flex: none;
+}
+.standard li svg {
+  margin-top: 3px;
+}
+.standard li b {
+  margin-right: 8px;
+}
+
+/* 商品信息占满整行，随货证明在空间足够时等宽并排。 */
+.deliveryProduct {
+  container-type: inline-size;
+  flex-flow: row wrap;
+}
+.deliveryProduct > :not(.slot) {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.deliveryProduct > .slot {
+  flex: 1 1 calc(50% - 6px);
+  min-width: min(100%, 255px);
+  overflow-wrap: anywhere;
+}
+.deliveryProduct .productFields {
+  grid-template-columns: 1fr 2.2fr 0.75fr 0.7fr 1.2fr;
+  align-items: end;
+}
+.deliveryProduct:has(> .slot + .slot) .proofRow {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.deliveryProduct:has(> .slot + .slot) .proofRow button.photo {
+  width: 100%;
+  max-height: 180px;
+}
+.deliveryProduct .proofEdit :is(.upload, button.link) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.deliveryProduct .proofEdit .upload {
+  width: 100%;
+}
+.deliveryProduct .proofEdit .lineFields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+}
+@container (max-width: 670px) {
+  .deliveryProduct .productFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deliveryProduct .fullProductName {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}

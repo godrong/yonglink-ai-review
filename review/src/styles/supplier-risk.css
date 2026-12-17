@@ -1,0 +1,226 @@
+.grid2.riskCharts {
+  grid-template-columns: minmax(0, 1.72fr) minmax(350px, 1fr);
+}
+.riskCharts > .card:last-child .donutWrap {
+  padding: 0 6% 12px;
+  gap: 6%;
+}
+.riskCharts > .card:last-child .donut {
+  width: 45%;
+  max-width: 184px;
+}
+.riskCharts > .card:last-child .legend {
+  gap: 15px;
+}
+.riskCharts .cardTitle {
+  min-height: 58px;
+}
+.supplierRisk .cardTitle h2 em {
+  font-size: 11px;
+  background: #f1f4f6;
+  color: #61737f;
+  font-weight: 500;
+}
+.supplierRisk .cardTitle .actions {
+  gap: 16px;
+}
+.riskFormula,
+.limit,
+.pendingRisk,
+.scoreCell,
+.gradeCounts {
+  display: flex;
+  align-items: center;
+}
+.riskFormula {
+  gap: 16px;
+  padding: 0 20px 14px;
+  color: #71818b;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.riskFormula b {
+  font-weight: 500;
+  color: #475968;
+}
+.riskFormula b + b {
+  border-left: 1px solid #dfe6e8;
+  padding-left: 16px;
+}
+.limit {
+  margin-left: auto;
+  gap: 5px;
+  color: #bd4843;
+}
+.supplierRisk > .table :is(td, th) {
+  padding: 9px 10px;
+  text-align: center;
+}
+.supplierRisk > .table :is(td, th):first-child {
+  padding-left: 20px;
+  text-align: left;
+}
+.supplierRisk > .table :is(td, th):last-child {
+  padding-right: 18px;
+}
+.supplierRisk > .table td {
+  height: 51px;
+}
+.supplierRisk .supplierName {
+  font-weight: 550;
+  color: #2c414e;
+}
+.gradeCounts {
+  justify-content: center;
+  gap: 10px;
+  color: #445661;
+  font-variant-numeric: tabular-nums;
+}
+.gradeCounts span + span:before {
+  content: '/';
+  color: #bcc8d0;
+  margin-right: 10px;
+}
+.scoreCell {
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.scoreCell strong {
+  min-width: 20px;
+  text-align: right;
+}
+.scoreCell span {
+  width: 63px;
+  background: #e6eeee;
+  height: 6px;
+  border-radius: 6px;
+}
+.scoreCell i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #15ad91;
+}
+.exceeded,
+.exceeded:hover {
+  background: #fff5f3;
+}
+.exceeded td:first-child {
+  box-shadow: inset 3px 0 #e15b50;
+}
+.exceeded .scoreCell,
+.pendingRisk,
+.exceeded .supplierName {
+  color: #cf3e37;
+}
+.exceeded .scoreCell span {
+  background: #f4dbd7;
+}
+.exceeded .scoreCell i {
+  background: #ec625b;
+}
+.pendingRisk {
+  justify-content: center;
+  font-weight: 600;
+  gap: 4px;
+}
+button.reportAction {
+  background: #d74b42;
+  color: #fff;
+  border-color: #d74b42;
+}
+button.reportAction:hover {
+  background: #bd3730;
+  border-color: #bd3730;
+}
+.supplierRisk > .table button.reportAction {
+  min-height: 29px;
+  font-size: 12px;
+  padding: 0 11px;
+  gap: 5px;
+}
+.supplierRisk > .table button.reportAction svg {
+  width: 14px;
+  height: 14px;
+}
+.riskFoot {
+  font-size: 12px;
+  color: #71818b;
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  padding: 10px 20px;
+}
+.grading input[type='number'] {
+  width: 82px;
+  height: 34px;
+}
+.breakdown {
+  max-height: 290px;
+}
+.breakdown td,
+.breakdown th {
+  padding: 9px 12px;
+}
+.breakdown th {
+  position: sticky;
+  top: 0;
+}
+.riskReceipt {
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.riskCharts + .card .search input:not([type]) {
+  width: 240px;
+}
+@media (max-width: 1350px) {
+  .grid2.riskCharts {
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  }
+  .supplierRisk > .table :is(td, th) {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .scoreCell span {
+    width: 40px;
+  }
+  .riskFormula {
+    gap: 9px;
+    padding: 0 14px 12px;
+  }
+  .riskFormula b + b {
+    padding-left: 9px;
+  }
+  .riskCharts > .card:last-child .legend {
+    min-width: 140px;
+  }
+  .riskCharts > .card:last-child .donutWrap {
+    gap: 4%;
+    padding: 0 4% 14px;
+  }
+  .riskCharts + .card :is(th, td) {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 1200px) {
+  .scoreCell span {
+    display: none;
+  }
+  .gradeCounts {
+    gap: 6px;
+  }
+  .gradeCounts span + span:before {
+    margin-right: 6px;
+  }
+  .supplierRisk > .table :is(td, th):first-child {
+    padding-left: 12px;
+  }
+  .supplierRisk > .table :is(td, th):last-child {
+    padding-right: 10px;
+  }
+  .riskCharts + .card .ell {
+    max-width: 125px;
+  }
+}
