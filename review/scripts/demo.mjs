@@ -31,6 +31,9 @@ const capture = async (name) => {
 }
 try {
   await page.goto(base)
+  await page.locator('.rvStat').first().waitFor()
+  await page.goto(base + '/dashboard')
+  await see('智配扩展预览')
   await see('订单趋势')
   const initial = await state()
   await capture('dashboard')

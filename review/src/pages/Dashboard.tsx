@@ -325,7 +325,7 @@ export default function Dashboard() {
   }
   return (
     <>
-      <Title title="运营驾驶舱">
+      <Title title="运营驾驶舱" sub="团队早期原型，可供智配项目后续接入订单、排产和履约数据。">
         <div className="period">
           <CalendarDays />
           {dates[0].replaceAll('-', '/')}　至　{dates.at(-1)?.replaceAll('-', '/')}

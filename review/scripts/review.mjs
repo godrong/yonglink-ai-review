@@ -47,7 +47,9 @@ try {
     .locator('.rvQueue, .rvDetail, .rvPreview')
     .evaluateAll((els) => els.map((el) => el.clientWidth))
   assert.ok(queue < preview * 0.55 && Math.abs(detail - preview) < 3)
-  if (offline && (await page.locator('#review-pages').count())) {
+  const hasPages = offline && (await page.locator('#review-pages').count()) > 0
+  const hasReport = offline ? (await page.locator('#review-data').count()) > 0 : Boolean(first)
+  if (hasPages) {
     await page.locator('.rvMark').waitFor()
     await click('隐藏标注')
     assert.equal(await page.locator('.rvMark').count(), 0)
@@ -77,10 +79,10 @@ try {
     assert.match(await page.locator('.rvBar').innerText(), /NC-08/)
     assert.match(await page.locator('.rvBody h2').innerText(), /第三方检测报告（年检报告）/)
     assert.match(await page.locator('.rvSubject').first().innerText(), /第三方检测报告（年检报告）/)
-    if (offline) await page.locator('.rvMark').waitFor()
+    await page.locator(hasPages ? '.rvMark' : '.rvExcerptPage mark.marked').waitFor()
   }
   await search.fill('')
-  if (first) {
+  if (hasReport) {
     const raw = await page.evaluate(
       () =>
         sessionStorage.getItem('yl-review-files-v1') ||
@@ -110,7 +112,7 @@ try {
       titles.slice(4),
     )
     assert.equal(data.items.find((x) => x.id === 'M12').title, '虫控服务报告')
-    if (offline) {
+    if (hasPages) {
       const pages = JSON.parse(await page.locator('#review-pages').textContent())
       assert.doesNotMatch(JSON.stringify(pages), excluded)
       assert.deepEqual(Object.keys(pages.items).sort(), data.items.map((x) => x.id).sort())
@@ -118,7 +120,7 @@ try {
       for (const id of ['S16', 'S17']) assert.match(pages.items[id][0].file, /营业执照/)
     }
   }
-  if (first) {
+  if (hasReport) {
     await click('报告原文')
     assert.match(await page.locator('.rvExcerpt').innerText(), /外检报告|年检报告/)
     await close()
@@ -135,17 +137,17 @@ try {
   await page.getByLabel('复核状态').selectOption('需整改')
   assert.equal(await count(), 1)
   await page.locator('.rvStat').nth(1).click()
-  assert.equal(await count(), first ? 33 : 5)
+  assert.equal(await count(), hasReport ? 33 : 5)
   await search.fill('合同')
   assert.equal(await count(), 0)
   await search.fill('无匹配测试')
   await click('清除筛选')
-  if (first) {
+  if (hasReport) {
     await search.fill('年检报告')
     assert.match(await page.locator('.rvBar').innerText(), /S04/)
     await search.fill('S22')
     assert.match(await page.locator('.rvBody').innerText(), /干辣椒段/)
-    if (offline) {
+    if (hasPages) {
       assert.match(await page.locator('.rvPageName').innerText(), /食品经营许可证/)
       await page.locator('.rvMark').waitFor()
       await click('下一张材料')
@@ -157,7 +159,7 @@ try {
     assert.match(await page.locator('.rvBody h2').innerText(), /检疫证3/)
   }
   await page.locator('.rvStat').last().click()
-  assert.equal(await count(), first ? 21 : 4)
+  assert.equal(await count(), hasReport ? 21 : 4)
   assert.equal(await page.locator('.rvBar .badge').innerText(), '人工复核')
   for (const w of [1280, 1024, 821, 768, 375, 320, 390]) await width(w)
   await page.locator('.rvList button').first().click()
@@ -175,7 +177,7 @@ try {
   assert.match(text, /请补交本批次检测报告/)
   assert.match(text, /已核实（1）/)
   assert.match(text, /需整改（1）/)
-  assert.equal(text.match(/^### /gm).length, first ? 55 : 10)
+  assert.equal(text.match(/^### /gm).length, hasReport ? 55 : 10)
   await page.locator('.rvFix').click()
   await click('查看意见')
   assert.equal(await page.locator('textarea').inputValue(), '请补交本批次检测报告')

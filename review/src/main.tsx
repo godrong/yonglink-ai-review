@@ -133,9 +133,12 @@ function App() {
   const link = useRef<Link>('wait')
   const address = new URL(url)
   const route = standalone
-    ? new URL(address.hash.slice(1) || '/dashboard', 'https://local.invalid')
+    ? new URL(address.hash.slice(1) || '/review', 'https://local.invalid')
     : address
-  const pathname = route.pathname.replace(/(?:\.html|\/)$/, '')
+  const pathname =
+    route.pathname === '/' || route.pathname === '/index.html'
+      ? '/review'
+      : route.pathname.replace(/(?:\.html|\/)$/, '')
   // 供应商端单独一个入口，没有内部菜单
   const portal = pathname === '/portal'
   const alerts = pathname === '/review-alerts'
@@ -160,8 +163,8 @@ function App() {
     window.scrollTo(0, 0)
   }
   useEffect(() => {
-    if (!standalone && location.pathname === '/') {
-      history.replaceState(null, '', '/dashboard')
+    if (!standalone && (location.pathname === '/' || location.pathname === '/index.html')) {
+      history.replaceState(null, '', '/review' + location.search + location.hash)
       setUrl(location.href)
     }
     function back() {
@@ -322,7 +325,7 @@ function App() {
               <PanelLeft />
             </button>
             <i />
-            <span className="crumb">食品供应链协同平台</span>
+            <span className="crumb">智配扩展预览</span>
             <ChevronRight size={14} />
             <strong>{label}</strong>
             <div className="right">
